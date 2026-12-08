@@ -12,6 +12,11 @@ export default defineConfig({
   oxc: { jsx: { runtime: "automatic", development: false } },
   test: {
     env: { NODE_ENV: "production" },
-    benchmark: { include: ["bench/**/*.bench.{ts,tsx}"] },
+    benchmark: {
+      include: ["bench/**/*.bench.{ts,tsx}"],
+      // The app components call each other through Vite's module getters.
+      // The TSX sources need Vite's transform, so this small overhead stays.
+      suppressExportGetterWarnings: true,
+    },
   },
 });
